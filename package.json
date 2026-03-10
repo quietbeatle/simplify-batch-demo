@@ -1,0 +1,9 @@
+{
+  "name": "simplify-batch-demo",
+  "version": "1.0.0",
+  "description": "Claude Code /simplify and /batch demo project",
+  "type": "module",
+  "scripts": {
+    "test": "node --test src/*.test.js"
+  }
+}
