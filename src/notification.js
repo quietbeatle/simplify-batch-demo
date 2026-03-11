@@ -1,8 +1,9 @@
 // 알림 모듈
+import { logger } from './logger.js';
 
 export function sendEmailNotification(to, subject, body) {
-  console.log('Sending email to:', to);
-  console.log('Subject:', subject);
+  logger.info('Sending email to:', to);
+  logger.info('Subject:', subject);
 
   // 이메일 전송 시뮬레이션
   const result = {
@@ -12,13 +13,13 @@ export function sendEmailNotification(to, subject, body) {
     subject: subject,
   };
 
-  console.log('Email sent successfully:', result.messageId);
+  logger.info('Email sent successfully:', result.messageId);
   return result;
 }
 
 export function sendSmsNotification(phoneNumber, message) {
-  console.log('Sending SMS to:', phoneNumber);
-  console.log('Message:', message);
+  logger.info('Sending SMS to:', phoneNumber);
+  logger.info('Message:', message);
 
   const result = {
     success: true,
@@ -26,12 +27,12 @@ export function sendSmsNotification(phoneNumber, message) {
     to: phoneNumber,
   };
 
-  console.log('SMS sent successfully:', result.smsId);
+  logger.info('SMS sent successfully:', result.smsId);
   return result;
 }
 
 export function logNotificationHistory(notification) {
-  console.log('Logging notification:', notification);
-  console.log('Timestamp:', new Date().toISOString());
+  logger.info('Logging notification:', notification);
+  logger.info('Timestamp:', new Date().toISOString());
   return { logged: true };
 }
