@@ -1,7 +1,8 @@
 // 재고 관리 모듈
+import { logger } from './logger.js';
 
 export function checkStock(productId, quantity) {
-  console.log('Checking stock for product:', productId);
+  logger.info('Checking stock for product:', productId);
 
   // 재고 시뮬레이션
   const stock = {
@@ -12,20 +13,20 @@ export function checkStock(productId, quantity) {
   };
 
   const available = stock[productId] || 0;
-  console.log('Available stock:', available);
+  logger.info('Available stock:', available);
 
   if (available >= quantity) {
-    console.log('Stock check passed');
+    logger.info('Stock check passed');
     return { available: true, remaining: available - quantity };
   } else {
-    console.log('Insufficient stock');
+    logger.info('Insufficient stock');
     return { available: false, remaining: available };
   }
 }
 
 export function updateStock(productId, change) {
-  console.log('Updating stock for product:', productId);
-  console.log('Stock change:', change);
+  logger.info('Updating stock for product:', productId);
+  logger.info('Stock change:', change);
 
   // 업데이트 시뮬레이션
   const result = {
@@ -34,12 +35,12 @@ export function updateStock(productId, change) {
     updatedAt: new Date().toISOString(),
   };
 
-  console.log('Stock updated:', result);
+  logger.info('Stock updated:', result);
   return result;
 }
 
 export function getStockReport() {
-  console.log('Generating stock report');
+  logger.info('Generating stock report');
 
   const report = {
     totalProducts: 4,
@@ -48,6 +49,6 @@ export function getStockReport() {
     generatedAt: new Date().toISOString(),
   };
 
-  console.log('Stock report generated:', report);
+  logger.info('Stock report generated:', report);
   return report;
 }
