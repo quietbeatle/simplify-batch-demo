@@ -1,20 +1,21 @@
 // 결제 처리 모듈
+import { logger } from './logger.js';
 
 export function processPayment(order, paymentMethod) {
-  console.log('Processing payment for order:', order.userId);
+  logger.info('Processing payment for order:', order.userId);
 
   if (!order || !order.total) {
-    console.log('Error: Invalid order');
+    logger.error('Error: Invalid order');
     return { success: false, error: 'Invalid order' };
   }
 
   if (order.total <= 0) {
-    console.log('Error: Order total must be positive');
+    logger.error('Error: Order total must be positive');
     return { success: false, error: 'Invalid total' };
   }
 
-  console.log('Payment method:', paymentMethod);
-  console.log('Amount:', order.total);
+  logger.info('Payment method:', paymentMethod);
+  logger.info('Amount:', order.total);
 
   // 결제 시뮬레이션
   const result = {
@@ -24,13 +25,13 @@ export function processPayment(order, paymentMethod) {
     method: paymentMethod,
   };
 
-  console.log('Payment successful:', result.transactionId);
+  logger.info('Payment successful:', result.transactionId);
   return result;
 }
 
 export function refundPayment(transactionId, amount) {
-  console.log('Processing refund for transaction:', transactionId);
-  console.log('Refund amount:', amount);
+  logger.info('Processing refund for transaction:', transactionId);
+  logger.info('Refund amount:', amount);
 
   const result = {
     success: true,
@@ -39,6 +40,6 @@ export function refundPayment(transactionId, amount) {
     amount: amount,
   };
 
-  console.log('Refund successful:', result.refundId);
+  logger.info('Refund successful:', result.refundId);
   return result;
 }
